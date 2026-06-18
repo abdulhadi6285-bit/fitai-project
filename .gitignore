@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Env / secrets
+.env
+*.env
+
+# Build caches
+.vite/
+.DS_Store
+
+# NOTE: frontend/dist is intentionally committed so Render can serve the
+# pre-built site without needing Node on the server.
