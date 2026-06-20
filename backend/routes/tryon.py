@@ -18,7 +18,7 @@ HF_SPACES = [
 
 # gradio_client 1.3.0 takes per-request timeout via httpx_kwargs (NOT httpx_timeout)
 HTTPX_KWARGS = {"timeout": 600}
-
+HF_TOKEN = os.getenv("HF_TOKEN")  # optional: more reliable GPU access when set
 MAX_RETRIES = 3   # retries per space
 RETRY_DELAY = 20  # seconds between retries
 
@@ -27,7 +27,7 @@ import threading
 def _do_warmup():
     for space in HF_SPACES:
         try:
-            Client(space, httpx_kwargs={"timeout": 90})
+            Client(space, hf_token=HF_TOKEN, httpx_kwargs={"timeout": 90})
             break  # first space that responds is good enough
         except Exception:
             continue
@@ -102,7 +102,7 @@ def run_idm_vton(person_path, garment_path, garment_desc):
     for space in HF_SPACES:
         for attempt in range(1, MAX_RETRIES + 1):
             try:
-                client = Client(space, httpx_kwargs=HTTPX_KWARGS)
+                client = Client(space, hf_token=HF_TOKEN, httpx_kwargs=HTTPX_KWARGS)
                 result = client.predict(
                     dict={
                         "background": handle_file(person_path),
